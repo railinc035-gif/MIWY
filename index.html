@@ -138,18 +138,18 @@ button:hover{background:#242424}
 <body>
 <header class="topbar">
   <div class="export-actions">
-    <button id="exportBtn">Exportar</button>
+    <button type="button" id="exportBtn">Exportar</button>
     <span class="active-file-name" id="activeFileName" title="Sin archivo activo">Sin archivo activo</span>
   </div>
   <div class="top-actions">
-    <button id="explorerBtn">Explorador</button>
-    <button id="dictionaryBtn">Diccionario</button>
+    <button type="button" id="explorerBtn">Explorador</button>
+    <button type="button" id="dictionaryBtn">Diccionario</button>
   </div>
 </header>
 
 <div class="popover export-menu" id="exportMenu">
   <div class="pop-title">EXPORTAR EN...</div>
-  <button data-export="html">HTML</button>
+  <button type="button" data-export="html">HTML</button>
 </div>
 
 <main class="workspace" id="workspace">
@@ -161,6 +161,7 @@ button:hover{background:#242424}
       <pre id="highlight" aria-hidden="true"></pre>
       <textarea id="code" spellcheck="false" aria-label="Editor de código" placeholder="Escribe tu HTML aquí..." autocomplete="off" readonly></textarea>
       <div class="editor-notice" id="editorNotice">Crea un archivo en el Explorador para poder escribir.</div>
+  <!-- html-validate-disable-next prefer-native-element -->
   <div class="autocomplete" id="autocomplete" role="listbox" aria-label="Sugerencias de código"></div>
   <div class="autocomplete-example" id="autocompleteExample" role="status" aria-live="polite" hidden>
     <strong id="autocompleteExampleTitle">Ejemplo</strong>
@@ -178,26 +179,26 @@ button:hover{background:#242424}
 </main>
 
 <section class="floating-window explorer" id="explorerWindow">
-  <div class="window-title"><span>Explorador</span><button class="close-window" aria-label="Cerrar">×</button></div>
-  <div class="window-tools"><div class="window-tool-actions"><button id="newFile" type="button" aria-label="Crear archivo" title="Crear archivo">＋📁</button><button id="renameFile" disabled>RENOMBRAR</button></div></div>
+  <div class="window-title"><span>Explorador</span><button type="button" class="close-window" aria-label="Cerrar">×</button></div>
+  <div class="window-tools"><div class="window-tool-actions"><button id="newFile" type="button" aria-label="Crear archivo" title="Crear archivo">＋📁</button><button type="button" id="renameFile" disabled>RENOMBRAR</button></div></div>
   <div class="file-list" id="fileList"><div class="empty-state">SIN ARCHIVOS DISPONIBLES</div></div>
 </section>
 
 <section class="floating-window dictionary" id="dictionaryWindow">
-  <div class="window-title"><span>Diccionario</span><button class="close-window" aria-label="Cerrar">×</button></div>
-  <div class="search-row"><input id="dictSearch" placeholder="Buscar palabra" aria-label="Buscar palabra"><span>⌕</span></div>
+  <div class="window-title"><span>Diccionario</span><button type="button" class="close-window" aria-label="Cerrar">×</button></div>
+  <div class="search-row"><input type="search" id="dictSearch" placeholder="Buscar palabra" aria-label="Buscar palabra"><span>⌕</span></div>
   <div class="dict-body">
-    <div class="dict-tabs language-tabs"><button class="active" data-language="html">HTML</button><button data-language="css">CSS</button><button data-language="js">JS</button><button data-tab="color">Color</button></div>
+    <div class="dict-tabs language-tabs"><button type="button" class="active" data-language="html">HTML</button><button type="button" data-language="css">CSS</button><button type="button" data-language="js">JS</button><button type="button" data-tab="color">Color</button></div>
     <div id="languageContent" class="language-list">
       <div id="tagGrid"></div>
     </div>
     <div id="colorContent" hidden>
       <div class="color-panel">
         <div class="color-wheel" id="colorWheel" role="slider" tabindex="0" aria-label="Selector de tono y saturación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span class="color-dot" id="colorDot"></span></div>
-        <div class="color-value"><span class="color-preview" id="colorPreview"></span><input id="hexValue" value="#FFFFFF" aria-label="Código hexadecimal"></div>
-        <label class="color-lightness" for="colorLightness"><span>Luminosidad</span><input id="colorLightness" type="range" min="0" max="100" value="50"><output id="lightnessValue" for="colorLightness">50%</output></label>
-        <button id="blackColor" class="color-black"><span class="color-black-swatch" aria-hidden="true"></span>Negro</button><br>
-        <button id="copyColor">COPIAR</button>
+        <div class="color-value"><span class="color-preview" id="colorPreview"></span><input type="text" id="hexValue" value="#FFFFFF" aria-label="Código hexadecimal"></div>
+        <div class="color-lightness"><label for="colorLightness">Luminosidad</label><input id="colorLightness" type="range" min="0" max="100" value="50"><output id="lightnessValue" for="colorLightness">50%</output></div>
+        <button type="button" id="blackColor" class="color-black"><span class="color-black-swatch" aria-hidden="true"></span>Negro</button><br>
+        <button type="button" id="copyColor">COPIAR</button>
       </div>
     </div>
   </div>
@@ -209,11 +210,11 @@ button:hover{background:#242424}
   <button type="button" role="menuitem" data-context-action="selectAll">Seleccionar todo</button>
   <button type="button" role="menuitem" data-context-action="cut">Cortar</button>
   <button type="button" role="menuitem" id="contextEmojiButton">Emojis</button>
-  <div class="emoji-picker" id="contextEmojiPicker" aria-label="Emojis" hidden></div>
+  <div class="emoji-picker" id="contextEmojiPicker" role="group" aria-label="Emojis" hidden></div>
 </div>
 <div class="modal-backdrop" id="appModal" hidden>
   <section class="app-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
-    <h2 id="modalTitle"></h2>
+    <h2 id="modalTitle">Diálogo</h2>
     <p id="modalMessage"></p>
     <label class="modal-label" id="modalInputLabel" for="modalInput" hidden></label>
     <input class="modal-input" id="modalInput" type="text" autocomplete="off" hidden>
@@ -312,6 +313,9 @@ function saveWorkspace(){
   localStorage.setItem(storageKey,JSON.stringify({files,activeFile,draft:draftContent}));
  }catch(error){canSaveWorkspace=false;}
 }
+const autocomplete=$('#autocomplete');let suggestionIndex=0,suggestions=[],suggestionReplacementStart=null;
+const autocompleteExample=$('#autocompleteExample');
+let exampleSuggestion=null,exampleHideTimer;
 function restoreWorkspace(){
  let saved;
  try{saved=localStorage.getItem(storageKey);}catch(error){canSaveWorkspace=false;return;}
@@ -438,7 +442,7 @@ $('#modalCancel').onclick=closeAppModal;
 appModal.addEventListener('click',event=>{if(event.target===appModal)closeAppModal()});
 document.addEventListener('keydown',event=>{if(!appModal.hidden&&event.key==='Escape')closeAppModal()});
 
-const makeEntries=data=>data.trim().split('\n').map(line=>line.split('|'));
+const makeEntries=data=>data.trim().split('\n').map(line=>{let separator=-1;for(let index=0;index<line.length;index++){if(line[index]==='|'&&(index===0||line[index-1]!=='\\')){separator=index;break;}}return [line.slice(0,separator).replace(/\\\|/g,'|'),line.slice(separator+1).replace(/\\\|/g,'|')]});
 const reference={
  html:{
   'Elementos':makeEntries(`a|Crea un enlace a otra página, archivo o sección.
@@ -515,6 +519,7 @@ option|Define una opción seleccionable.
 output|Muestra el resultado de un cálculo o acción.
 p|Representa un párrafo.
 picture|Permite ofrecer distintas fuentes de imagen adaptables.
+param|Define un parámetro para un elemento object; obsoleto en HTML moderno.
 pre|Conserva espacios y saltos de línea del texto preformateado.
 progress|Muestra el avance de una tarea.
 q|Marca una cita breve en línea.
@@ -553,6 +558,8 @@ ul|Crea una lista sin orden específico.
 var|Representa una variable o expresión matemática.
 video|Inserta vídeo con controles opcionales.
 wbr|Indica un posible punto de salto de línea.
+math|Elemento raíz para contenido MathML integrado.
+svg|Elemento raíz de un gráfico vectorial SVG integrado.
 acronym (obsoleta)|Se usaba para acrónimos; usa abbr.
 applet (obsoleta)|Incrustaba applets Java; ya no se admite.
 basefont (obsoleta)|Establecía estilos tipográficos globales; usa CSS.
@@ -580,10 +587,19 @@ translate|Indica si el texto debe traducirse.
 data-*|Atributos personalizados para guardar datos en el elemento.
 aria-*|Atributos de accesibilidad para tecnologías de asistencia.
 role|Define el propósito semántico accesible del elemento.
+autocapitalize|Sugiere cómo ajustar mayúsculas al introducir texto.
+inert|Desactiva interacción, foco y accesibilidad de un subárbol.
+popover|Declara un elemento como popover que puede mostrarse y ocultarse.
+part|Expone una parte de un componente web para aplicar estilos externos.
+slot|Asigna contenido a un slot de un componente web.
+exportparts|Reexpone partes de un componente web anidado.
 onclick|Ejecuta código al hacer clic; suele preferirse addEventListener.
 oninput|Ejecuta código cuando cambia el valor de un control.
 onchange|Ejecuta código cuando se confirma un cambio.
-onkeydown|Ejecuta código al pulsar una tecla.`),
+onkeydown|Ejecuta código al pulsar una tecla.
+nonce|Permite que una política CSP autorice un bloque script o style.
+inputmode|Sugiere al dispositivo el tipo de teclado virtual para un campo.
+enterkeyhint|Sugiere la etiqueta de acción de la tecla Intro en teclados virtuales.`),
   'Atributos de elementos':makeEntries(`href|URL de destino para enlaces y recursos.
 src|URL del recurso que se carga.
 alt|Texto alternativo de una imagen.
@@ -607,8 +623,22 @@ action|URL que recibe los datos del formulario.
 method|Método HTTP usado al enviar un formulario.
 autocomplete|Controla las sugerencias del navegador en formularios.
 accept|Tipos de archivo aceptados por un selector de archivos.
+accept-charset|Codificaciones admitidas al enviar un formulario.
+autofocus|Solicita el foco inicial para un control interactivo.
+enctype|Formato usado para codificar los datos de un formulario.
+form|Asocia un control con el formulario indicado por id.
+formaction|Sobrescribe el destino del formulario para un botón de envío.
+formenctype|Sobrescribe la codificación del formulario para un botón.
+formmethod|Sobrescribe el método HTTP del formulario para un botón.
+formnovalidate|Evita validar el formulario al enviarlo con ese botón.
+formtarget|Sobrescribe el contexto de destino del formulario.
+list|Asocia un input con un datalist de sugerencias.
+maxlength|Longitud máxima permitida para un valor de texto.
+minlength|Longitud mínima requerida para un valor de texto.
+pattern|Expresión regular que debe cumplir el valor.
 rows|Cantidad visible de filas de un textarea.
 cols|Ancho aproximado de un textarea en caracteres.
+size|Ancho visible aproximado de un control de texto o selector.
 colspan|Número de columnas que ocupa una celda.
 rowspan|Número de filas que ocupa una celda.
 width|Ancho solicitado para un recurso o elemento.
@@ -625,7 +655,15 @@ loop|Repite la reproducción multimedia.
 download|Sugiere descargar el recurso enlazado.
 integrity|Verifica el hash del recurso externo cargado.
 crossorigin|Configura el modo CORS de un recurso.
-datetime|Valor de fecha u hora legible por máquina.`)
+datetime|Valor de fecha u hora legible por máquina.
+wrap|Controla cómo se ajusta y envía el texto de un textarea.
+allow|Permisos de funciones disponibles en un iframe mediante Permissions Policy.
+sandbox|Aplica restricciones de seguridad al contenido de un iframe.
+referrerpolicy|Controla qué información de referencia se envía al cargar o navegar.
+sizes|Indica tamaños de imagen adaptable o dimensiones de icono.
+decoding|Sugiere cómo decodificar una imagen: sync, async o auto.`),
+  'Notas de compatibilidad':makeEntries(`portal (experimental)|Propuesta de elemento de navegación incrustada; disponibilidad limitada y no apta para asumir soporte general.
+fencedframe (experimental)|Elemento de aislamiento para contenido embebido; experimental y con disponibilidad limitada.`)
  },
  css:{
   'Propiedades':makeEntries(`accent-color|Color de acento de controles de formulario.
@@ -687,6 +725,8 @@ column-rule|Línea divisoria entre columnas.
 column-width|Ancho ideal de las columnas.
 columns|Abreviatura para ancho y número de columnas.
 contain|Limita los efectos de diseño y renderizado de un elemento.
+contain-intrinsic-size|Reserva un tamaño intrínseco para contenido contenido o diferido.
+content-visibility|Permite omitir el renderizado de contenido fuera de pantalla.
 container|Abreviatura para configurar un contenedor de consultas.
 container-name|Nombre de un contenedor para consultas.
 container-type|Tipo de tamaño que habilita consultas de contenedor.
@@ -787,18 +827,22 @@ padding-top|Relleno superior.
 page-break-after|Control heredado de salto de página posterior.
 page-break-before|Control heredado de salto de página anterior.
 pointer-events|Controla si el elemento puede recibir eventos de puntero.
+place-content|Abreviatura de alineación de contenido en los ejes de bloque y en línea.
+place-items|Abreviatura de alineación de elementos en ambos ejes de una cuadrícula.
 position|Método de posicionamiento del elemento.
 quotes|Define pares de comillas para contenido generado.
 resize|Permite cambiar el tamaño de un elemento.
 right|Distancia desde el borde derecho del contenedor posicionado.
 rotate|Gira el elemento.
 row-gap|Separación entre filas.
+scale|Escala el elemento en dos o tres dimensiones sin cambiar el flujo.
 scroll-behavior|Desplazamiento inmediato o suave.
 scroll-margin|Margen de alineación al desplazar hasta el elemento.
 scroll-padding|Relleno de la zona de desplazamiento.
 scroll-snap-align|Alineación del elemento al ajustar el desplazamiento.
 scroll-snap-type|Activa el ajuste de desplazamiento en un contenedor.
 scrollbar-color|Colores del pulgar y pista de la barra de desplazamiento.
+scrollbar-gutter|Reserva espacio para evitar saltos cuando aparece la barra de desplazamiento.
 scrollbar-width|Ancho de la barra de desplazamiento.
 tab-size|Ancho visual de los caracteres de tabulación.
 table-layout|Algoritmo para calcular el ancho de una tabla.
@@ -840,23 +884,89 @@ z-index|Orden de apilamiento del elemento posicionado.
 :focus-visible|Foco visible según las heurísticas del navegador.
 :focus-within|Coincide si el elemento o un descendiente tiene foco.
 :active|Pseudoclase mientras el elemento está activado.
+:any-link|Coincide con enlaces que tienen href, visitados o no.
+:default|Coincide con el control predeterminado de un grupo de formulario.
 :checked|Coincide con controles seleccionados.
+:defined|Coincide con elementos personalizados ya definidos.
+:empty|Coincide con elementos sin nodos hijos.
+:enabled|Coincide con controles habilitados.
 :disabled|Coincide con controles desactivados.
+:first-of-type|Coincide con el primer hermano de su tipo.
 :first-child|Coincide si es el primer hijo de su padre.
+:indeterminate|Coincide con controles cuyo estado no es determinado.
+:in-range|Coincide con controles cuyo valor está dentro del rango.
+:invalid|Coincide con controles cuyo valor no supera la validación.
+:lang()|Coincide con elementos según el idioma declarado o heredado.
+:dir()|Coincide con elementos según su dirección de escritura.
+:last-of-type|Coincide con el último hermano de su tipo.
 :last-child|Coincide si es el último hijo de su padre.
-:nth-child()|Selecciona hijos según una fórmula.
+:link|Coincide con enlaces que todavía no se han visitado.
+:modal|Coincide con elementos que están en estado modal.
+:open|Coincide con elementos interactivos que están abiertos.
+:popover-open|Coincide con un popover que está visible.
 :not()|Excluye elementos que coinciden con otro selector.
+:nth-last-child()|Selecciona hijos contando desde el final según una fórmula.
+:nth-last-of-type()|Selecciona hermanos del mismo tipo contando desde el final.
+:nth-of-type()|Selecciona hermanos del mismo tipo según una fórmula.
+:nth-child()|Selecciona hijos según una fórmula.
+:only-child|Coincide si es el único hijo de su padre.
+:only-of-type|Coincide si es el único hermano de su tipo.
+:optional|Coincide con controles que no son obligatorios.
+:out-of-range|Coincide con controles cuyo valor está fuera del rango.
+:placeholder-shown|Coincide con campos que muestran su placeholder.
+:read-only|Coincide con controles cuyo valor no se puede editar.
+:read-write|Coincide con controles cuyo valor se puede editar.
+:required|Coincide con controles obligatorios.
+:scope|Representa el elemento de referencia de una consulta de selector.
+:target|Coincide con el elemento identificado por el fragmento de la URL.
+:user-invalid|Coincide con un control inválido después de la interacción del usuario.
+:user-valid|Coincide con un control válido después de la interacción del usuario.
+:has()|Coincide con un elemento que contiene un descendiente que cumple el selector.
+:autofill|Coincide con un campo completado automáticamente por el navegador.
+:valid|Coincide con controles cuyo valor supera la validación.
+:visited|Coincide con enlaces visitados.
 :is()|Agrupa selectores dentro de una lista.
 :where()|Agrupa selectores sin aumentar especificidad.
 :root|Selecciona el elemento raíz del documento.
+:host()|Selecciona el anfitrión de un componente web desde su shadow root.
+:host-context()|Selecciona un anfitrión según el contexto de sus antecesores.
 ::before|Crea contenido generado antes del contenido del elemento.
 ::after|Crea contenido generado después del contenido del elemento.
+::backdrop|Selecciona la capa detrás de un elemento mostrado en primer plano.
+::cue|Selecciona texto de subtítulos o pistas de vídeo.
+::file-selector-button|Selecciona el botón de un campo de archivo.
+::first-letter|Selecciona la primera letra de un bloque.
+::first-line|Selecciona la primera línea de un bloque.
+::grammar-error|Selecciona texto que el navegador identifica como error gramatical.
+::marker|Selecciona el marcador de un elemento de lista.
 ::placeholder|Selecciona el texto de sugerencia de un campo.
+::spelling-error|Selecciona texto que el navegador identifica como error ortográfico.
 ::selection|Selecciona la parte resaltada por el usuario.
+::part()|Expone una parte nombrada de un componente web para aplicarle estilos.
+::slotted()|Selecciona elementos asignados a un slot desde el shadow root.
+::view-transition|Selecciona la capa raíz de una transición de vista.
+::view-transition-group()|Selecciona el grupo de un elemento en una transición de vista.
+::view-transition-new()|Selecciona la imagen nueva de un elemento en una transición de vista.
+::view-transition-old()|Selecciona la imagen anterior de un elemento en una transición de vista.
+>|Selector de hijo directo.
++|Selector del hermano adyacente.
+~|Selector de hermanos posteriores.
+*|Selector universal que coincide con cualquier elemento.
+[atributo]|Selector de elementos que tienen el atributo indicado.
+[atributo="valor"]|Coincide con un atributo cuyo valor es exactamente el indicado.
+[atributo^="valor"]|Coincide con un atributo cuyo valor comienza con el texto indicado.
+[atributo$="valor"]|Coincide con un atributo cuyo valor termina con el texto indicado.
+[atributo*="valor"]|Coincide con un atributo cuyo valor contiene el texto indicado.
+.clase|Selecciona elementos que tienen la clase indicada.
+#identificador|Selecciona el elemento con el id indicado.
+elemento|Selecciona elementos por nombre de etiqueta.
 @media|Aplica reglas según características del dispositivo o ventana.
 @supports|Aplica reglas si el navegador admite una característica.
 @container|Aplica reglas según el tamaño de un contenedor.
 @font-face|Registra una fuente tipográfica descargable.
+@property|Registra una propiedad personalizada con sintaxis y valor inicial.
+@scope|Limita el alcance de reglas CSS a un subárbol del documento.
+@starting-style|Define estilos de entrada y salida para transiciones de aparición.
 @keyframes|Define los estados de una animación.
 @import|Incluye otra hoja de estilos.
 @layer|Organiza reglas en capas de cascada.
@@ -866,11 +976,24 @@ calc()|Calcula una expresión con unidades CSS.
 min()|Devuelve el menor valor de una lista.
 max()|Devuelve el mayor valor de una lista.
 clamp()|Limita un valor entre un mínimo y un máximo.
+color-mix()|Mezcla dos colores en un espacio de color especificado.
+color()|Define un color en un espacio de color específico.
+env()|Lee variables de entorno del navegador, como zonas seguras.
+attr()|Lee el valor de un atributo para usarlo en CSS.
+url()|Referencia un recurso externo desde una declaración CSS.
 rgb()|Define un color mediante canales rojo, verde y azul.
+rgba()|Define un color RGB con transparencia.
 hsl()|Define un color mediante tono, saturación y luminosidad.
+hsla()|Define un color HSL con transparencia.
+lab()|Define un color en el espacio CIELAB.
+lch()|Define un color en el espacio cilíndrico CIELCH.
+oklch()|Define un color en el espacio perceptual OKLCH.
 linear-gradient()|Crea un gradiente lineal.
+radial-gradient()|Crea un gradiente que se expande desde un punto.
+conic-gradient()|Crea un gradiente alrededor de un centro.
 repeat()|Repite pistas de filas o columnas de cuadrícula.
 minmax()|Define un rango de tamaño para una pista de cuadrícula.
+fit-content()|Ajusta un tamaño al contenido sin superar el máximo indicado.
 auto|Deja que el navegador calcule el valor apropiado.
 none|Desactiva una característica según la propiedad.
 inherit|Usa el valor calculado del elemento padre.
@@ -907,9 +1030,13 @@ new|Crea una instancia de un constructor o clase.
 import|Importa valores desde otro módulo.
 export|Expone valores de un módulo.
 from|Indica el módulo fuente de una importación o reexportación.
+as|Asigna un alias a un elemento importado o exportado.
 async|Declara una función que devuelve una promesa.
 await|Espera el resultado de una promesa dentro de una función async.
 yield|Pausa una función generadora y produce un valor.
+get|Declara un getter de una propiedad de objeto o clase.
+set|Declara un setter de una propiedad de objeto o clase.
+static|Declara un miembro estático de una clase.
 true|Valor booleano verdadero.
 false|Valor booleano falso.
 null|Ausencia intencional de valor de objeto.
@@ -931,7 +1058,7 @@ arguments|Objeto similar a un arreglo con argumentos de una función clásica.
 ===|Compara igualdad y tipo sin coerción.
 !==|Comprueba desigualdad o diferencia de tipo.
 &&|AND lógico; evalúa el segundo operando si el primero es verdadero.
-|||OR lógico; evalúa el segundo operando si el primero es falso.
+\\|\\| (OR lógico)|Evalúa el operando derecho si el izquierdo es falso.
 ??=|Asigna el valor solo si la variable es null o undefined.
 ... (spread)|Expande elementos de un iterable u objeto.
 `),
@@ -960,6 +1087,12 @@ unshift()|Añade elementos al inicio del arreglo.
 join()|Une elementos de un arreglo en una cadena.
 flat()|Aplana arreglos anidados hasta cierta profundidad.
 flatMap()|Transforma cada elemento y aplana un nivel.
+findLast()|Devuelve el último elemento que cumple una condición.
+findLastIndex()|Devuelve el índice del último elemento coincidente.
+toSorted()|Devuelve una copia ordenada sin modificar el arreglo original.
+toReversed()|Devuelve una copia invertida sin modificar el arreglo original.
+toSpliced()|Devuelve una copia con elementos insertados o eliminados.
+with()|Devuelve una copia con el elemento de un índice reemplazado.
 Object|Constructor y utilidades para objetos.
 Object.keys()|Devuelve las claves propias enumerables de un objeto.
 Object.values()|Devuelve los valores propios enumerables.
@@ -984,23 +1117,53 @@ JSON.stringify()|Convierte un valor JavaScript en una cadena JSON.
 Date|Representa fechas y horas.
 RegExp|Representa una expresión regular para buscar patrones.
 Map|Colección de pares clave-valor con claves de cualquier tipo.
+Map.get()|Obtiene el valor asociado a una clave.
+Map.set()|Añade o actualiza un par clave-valor.
+Map.has()|Comprueba si existe una clave en el mapa.
+Map.delete()|Elimina una clave y su valor.
+Map.clear()|Elimina todos los pares del mapa.
 Set|Colección de valores únicos.
+Set.add()|Añade un valor al conjunto si aún no existe.
+Set.has()|Comprueba si el conjunto contiene un valor.
+Set.delete()|Elimina un valor del conjunto.
+Set.clear()|Elimina todos los valores del conjunto.
 WeakMap|Mapa de claves objeto con referencias débiles.
+WeakMap.get()|Obtiene el valor asociado a una clave objeto.
+WeakMap.set()|Añade o actualiza un par cuya clave es un objeto.
+WeakMap.has()|Comprueba si existe una clave objeto.
+WeakMap.delete()|Elimina una clave objeto y su valor.
 WeakSet|Conjunto de objetos con referencias débiles.
+WeakSet.add()|Añade un objeto al conjunto débil.
+WeakSet.has()|Comprueba si el conjunto débil contiene un objeto.
+WeakSet.delete()|Elimina un objeto del conjunto débil.
 Promise|Representa el resultado futuro de una operación asíncrona.
 Promise.all()|Espera todas las promesas y falla si una falla.
 Promise.allSettled()|Espera a que todas las promesas se resuelvan o rechacen.
 Promise.race()|Se resuelve o rechaza según la primera promesa terminada.
 Promise.resolve()|Crea una promesa resuelta con el valor indicado.
+Promise.reject()|Crea una promesa rechazada con la razón indicada.
+Promise.prototype.then()|Registra callbacks para los estados resuelto y rechazado y devuelve otra promesa.
+Promise.prototype.catch()|Registra un callback para gestionar el rechazo de una promesa.
+Promise.prototype.finally()|Registra una acción que se ejecuta al terminar una promesa.
 Error|Objeto base para representar errores.
 parseInt()|Analiza una cadena y devuelve un entero.
 parseFloat()|Analiza una cadena y devuelve un número decimal.
 isNaN()|Comprueba si un valor convertido es NaN.
 Intl|API de internacionalización y formato regional.
+Intl.NumberFormat()|Formatea números según un idioma y opciones regionales.
+Intl.DateTimeFormat()|Formatea fechas y horas según un idioma y opciones regionales.
+Intl.PluralRules()|Selecciona una categoría plural según las reglas de un idioma.
 URL|Analiza y construye direcciones URL.
 URLSearchParams|Lee y modifica parámetros de consulta de una URL.
+URL.canParse()|Comprueba si una cadena se puede analizar como URL.
+URL.createObjectURL()|Crea una URL temporal para un objeto Blob o MediaSource.
 console.log()|Escribe información en la consola de desarrollo.
+console.info()|Escribe un mensaje informativo en la consola.
+console.warn()|Escribe una advertencia en la consola.
 console.error()|Escribe un mensaje de error en la consola.
+console.table()|Muestra datos tabulares en la consola.
+console.group()|Inicia un grupo anidado de mensajes en la consola.
+console.groupEnd()|Cierra el grupo actual de mensajes de la consola.
 setTimeout()|Programa una función para ejecutarse una vez más tarde.
 setInterval()|Programa una función para repetirse periódicamente.
 clearTimeout()|Cancela una ejecución pendiente de setTimeout.
@@ -1008,16 +1171,34 @@ clearInterval()|Cancela una repetición de setInterval.
 fetch()|Realiza una solicitud de red y devuelve una promesa.
 localStorage|Almacenamiento persistente de pares de cadenas en el navegador.
 sessionStorage|Almacenamiento de pares de cadenas durante la sesión.
+navigator|Proporciona información y APIs disponibles en el navegador.
+navigator.clipboard|API de portapapeles, sujeta a permisos y contexto seguro.
+clipboard.readText()|Lee texto del portapapeles; puede requerir permiso del usuario.
+clipboard.writeText()|Escribe texto en el portapapeles; puede requerir permiso del usuario.
+Storage.getItem()|Lee una cadena guardada por su clave.
+Storage.setItem()|Guarda una cadena asociada a una clave.
+Storage.removeItem()|Elimina una clave del almacenamiento.
+Storage.clear()|Elimina todas las claves del almacenamiento actual.
 document|Acceso al documento HTML cargado.
 document.querySelector()|Busca el primer elemento que coincide con un selector CSS.
 document.querySelectorAll()|Busca todos los elementos que coinciden con un selector CSS.
+document.getElementById()|Busca un elemento por su identificador.
 document.createElement()|Crea un elemento HTML nuevo.
+document.addEventListener()|Registra un manejador para un evento del documento.
+document.body|Accede al elemento body del documento.
+document.head|Accede al elemento head del documento.
 addEventListener()|Registra una función para escuchar un evento.
 removeEventListener()|Elimina un listener de eventos registrado.
 event|Objeto con información sobre un evento ocurrido.
 event.preventDefault()|Evita la acción predeterminada del evento.
+event.stopPropagation()|Evita que el evento continúe propagándose por el DOM.
 event.target|Elemento que originó el evento.
+event.currentTarget|Elemento cuyo manejador está ejecutándose.
+event.key|Tecla asociada al evento de teclado.
 classList|API para añadir, eliminar y alternar clases CSS.
+Element.classList|Lista de clases que se pueden consultar y modificar.
+Element.closest()|Busca el antecesor más cercano que coincide con un selector.
+Element.remove()|Quita el elemento del árbol del documento.
 textContent|Lee o cambia el texto de un nodo sin interpretar HTML.
 innerHTML|Lee o cambia el HTML interno de un elemento.
 value|Lee o cambia el valor actual de un control.
@@ -1031,13 +1212,37 @@ Reflect|Métodos para operaciones de reflexión sobre objetos.
 Proxy|Intercepta operaciones realizadas sobre otro objeto.
 GeneratorFunction|Tipo de función que puede pausar y reanudar su ejecución.
 AbortController|Cancela operaciones web compatibles, como fetch.
+AbortSignal|Señal que comunica una cancelación a una operación asíncrona.
+AbortSignal.timeout()|Crea una señal que se aborta después de un tiempo.
+AbortSignal.any()|Combina señales y se aborta cuando una de ellas se aborta.
 MutationObserver|Observa cambios en el árbol DOM.
 IntersectionObserver|Detecta la visibilidad de elementos respecto a un contenedor.
 ResizeObserver|Observa cambios de tamaño de elementos.
 requestAnimationFrame()|Programa una actualización antes del siguiente repintado.
 cancelAnimationFrame()|Cancela una actualización de animación programada.
 structuredClone()|Crea una copia profunda de datos compatibles.
-`)
+`),
+  'Operadores y notas de sintaxis':makeEntries(`+|Suma números o concatena cadenas.
+-|Resta números o niega un valor.
+*|Multiplica dos valores numéricos.
+/|Divide un valor numérico por otro.
+%|Devuelve el resto de una división.
+**|Eleva un número a una potencia.
+=|Asigna el valor de la derecha a la variable de la izquierda.
+==|Compara valores permitiendo conversión de tipo; suele preferirse ===.
+!=|Compara desigualdad permitiendo conversión de tipo; suele preferirse !==.
+<|Comprueba si el operando izquierdo es menor.
+>|Comprueba si el operando izquierdo es mayor.
+<=|Comprueba si el operando izquierdo es menor o igual.
+>=|Comprueba si el operando izquierdo es mayor o igual.
+&&=|Asigna el valor derecho solo si el izquierdo es verdadero.
+\\|\\|=|Asigna el valor derecho solo si el izquierdo es falso.
+**=|Eleva a una potencia y asigna el resultado.
+?.()|Invoca opcionalmente una función cuando no es null ni undefined.
+?.[]|Accede opcionalmente a una propiedad calculada.
+for await...of|Itera de forma asíncrona sobre un iterable asíncrono.
+enum (reservada)|Palabra reservada para uso futuro; no la uses como identificador.
+?.= (no es un operador)|No existe en JavaScript; usa ?. para leer opcionalmente o ??= para asignar si falta el valor.`)
  }
 };
 let activeLanguage='html';
@@ -1067,122 +1272,300 @@ document.querySelector('[data-tab="color"]').onclick=button=>{
  button.currentTarget.classList.add('active');$('#languageContent').hidden=true;$('#colorContent').hidden=false;
 };
 
-const autocomplete=$('#autocomplete');let suggestionIndex=0,suggestions=[];
-const autocompleteExample=$('#autocompleteExample');
-let exampleSuggestion=null,exampleHideTimer;
 function getSuggestionExample(language,item){
  const name=item.label.replace(/\s+\(plantilla\)$/,'').toLowerCase();
  if(item.label.endsWith('(plantilla)')){
-  return name.startsWith('style')
-   ?'<style>\n  .tarjeta {\n    color: #222;\n  }\n</style>'
-   :'<script>\n  document.querySelector("button").addEventListener("click", () => {\n    console.log("Listo");\n  });\n</scr'+'ipt>';
+  if(name==='style')return '<style>\n  .tarjeta { color: #2457a7; }\n</style>';
+  if(name==='script')return '<script>\n  document.querySelector("button")?.addEventListener("click", () => console.log("Listo"));\n</scr'+'ipt>';
+  return getSuggestionExample('html',{label:name,kind:'html-element'});
  }
  if(language==='html'&&item.label==='!DOCTYPE html')return '<!DOCTYPE html>\n<html lang="es">\n  <head><title>Mi página</title></head>\n  <body>Contenido</body>\n</html>';
  if(language==='html'&&item.kind==='html-element'){
   const examples={
    a:'<a href="/acerca">Conoce más</a>',
+   article:'<article>\n  <h2>Actualidad</h2>\n  <p>Una noticia breve.</p>\n</article>',
+   aside:'<aside aria-label="Más información">Contenido relacionado</aside>',
    button:'<button type="button">Guardar</button>',
+   figure:'<figure>\n  <img src="foto.jpg" alt="Montañas al amanecer">\n  <figcaption>Vista desde la cima</figcaption>\n</figure>',
+   footer:'<footer><small>© 2026 Mi sitio</small></footer>',
    form:'<form action="/enviar" method="post">\n  <label for="correo">Correo</label>\n  <input id="correo" name="correo" type="email">\n  <button type="submit">Enviar</button>\n</form>',
+   header:'<header><h1>Mi sitio</h1></header>',
    img:'<img src="foto.jpg" alt="Vista del paisaje">',
    input:'<label for="nombre">Nombre</label>\n<input id="nombre" name="nombre" type="text">',
    label:'<label for="correo">Correo electrónico</label>\n<input id="correo" name="correo" type="email">',
    li:'<ul>\n  <li>Primer elemento</li>\n</ul>',
+   main:'<main>\n  <h1>Contenido principal</h1>\n  <p>Texto de la página.</p>\n</main>',
+   nav:'<nav aria-label="Navegación principal">\n  <a href="/">Inicio</a>\n  <a href="/acerca">Acerca de</a>\n</nav>',
    ol:'<ol>\n  <li>Primer paso</li>\n</ol>',
-   table:'<table>\n  <tr><th scope="col">Nombre</th></tr>\n  <tr><td>Ana</td></tr>\n</table>',
-   ul:'<ul>\n  <li>Primer elemento</li>\n</ul>'
+   section:'<section aria-labelledby="seccion-titulo">\n  <h2 id="seccion-titulo">Sección</h2>\n  <p>Contenido relacionado.</p>\n</section>',
+   select:'<label for="pais">País</label>\n<select id="pais" name="pais"><option value="es">España</option></select>',
+   table:'<table>\n  <thead><tr><th scope="col">Nombre</th></tr></thead>\n  <tbody><tr><td>Ana</td></tr></tbody>\n</table>',
+   textarea:'<label for="mensaje">Mensaje</label>\n<textarea id="mensaje" name="mensaje" rows="4"></textarea>',
+   ul:'<ul>\n  <li>Primer elemento</li>\n</ul>',
+   math:'<math><mi>x</mi><mo>+</mo><mn>1</mn></math>',
+   svg:'<svg viewBox="0 0 24 24" role="img" aria-label="Marca">\n  <circle cx="12" cy="12" r="10" fill="currentColor"></circle>\n</svg>',
+   param:'<object data="video.mp4" type="video/mp4"><param name="autoplay" value="false"></object>'
   };
-  if(examples[name])return examples[name];
-  if(['area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr'].includes(name))return '<'+name+'>';
+  if(Object.prototype.hasOwnProperty.call(examples,name))return examples[name];
+   if(item.kind==='js-snippet'||item.kind==='js-note')return item.insert;
+  if(name==='area')return '<map name="plano"><area shape="rect" coords="0,0,80,80" href="/zona" alt="Zona"></map>';
+  if(name==='col')return '<table><colgroup><col span="2"></colgroup><tr><td>A</td><td>B</td></tr></table>';
+  if(name==='source')return '<picture><source srcset="foto.webp" type="image/webp"><img src="foto.jpg" alt="Paisaje"></picture>';
+  if(name==='track')return '<video controls src="video.mp4"><track kind="captions" src="subtitulos.vtt" srclang="es" label="Español"></video>';
+  if(['base','br','embed','hr','input','link','meta','wbr'].includes(name))return '<'+name+'>';
   return '<'+name+'>Contenido</'+name+'>';
  }
  if(language==='html'&&item.kind==='html-attribute'){
   const examples={
    alt:'<img src="foto.jpg" alt="Montañas al amanecer">',
+   allow:'<iframe src="/mapa" title="Mapa" allow="fullscreen"></iframe>',
+   async:'<script src="app.js" async></scr'+'ipt>',
    class:'<p class="destacado">Texto destacado</p>',
+   crossorigin:'<script src="https://cdn.example/app.js" crossorigin="anonymous"></scr'+'ipt>',
+   decoding:'<img src="foto.jpg" alt="Paisaje" decoding="async">',
+   defer:'<script src="app.js" defer></scr'+'ipt>',
+   enterkeyhint:'<input type="text" enterkeyhint="send">',
    for:'<label for="correo">Correo</label>\n<input id="correo" type="email">',
    href:'<a href="/contacto">Contacto</a>',
    id:'<section id="acerca">Acerca de nosotros</section>',
+   inputmode:'<input type="text" inputmode="numeric" aria-label="Código">',
+   integrity:'<script src="https://cdn.example/app.js" integrity="sha384-..." crossorigin="anonymous"></scr'+'ipt>',
+   loading:'<img src="foto.jpg" alt="Paisaje" loading="lazy">',
    method:'<form action="/enviar" method="post"></form>',
    name:'<input type="email" name="correo">',
+   nonce:'<script nonce="valor-aleatorio">console.log("Autorizado");</scr'+'ipt>',
    placeholder:'<input type="text" placeholder="Tu nombre">',
+   referrerpolicy:'<a href="/salida" referrerpolicy="no-referrer">Abrir enlace</a>',
    rows:'<textarea rows="4" name="mensaje"></textarea>',
+   sandbox:'<iframe src="/contenido" title="Contenido aislado" sandbox></iframe>',
+   sizes:'<link rel="icon" href="/icono-32.png" sizes="32x32">',
    src:'<img src="foto.jpg" alt="Vista del paisaje">',
+   srcset:'<img src="foto-800.jpg" srcset="foto-400.jpg 400w, foto-800.jpg 800w" sizes="(max-width: 600px) 100vw, 800px" alt="Paisaje">',
    type:'<input type="email" name="correo">',
    value:'<input type="text" name="ciudad" value="Madrid">'
   };
-  if(examples[name])return examples[name];
-  if(name==='async'||name==='defer')return '<script src="app.js" '+name+'></scr'+'ipt>';
+  if(Object.prototype.hasOwnProperty.call(examples,name))return examples[name];
   if(['controls','autoplay','loop'].includes(name))return '<video src="demo.mp4" '+name+'></video>';
   if(name==='checked')return '<input type="checkbox" checked>';
   if(name==='selected')return '<option selected>Opción</option>';
   if(name==='multiple')return '<select multiple><option>Opción</option></select>';
   if(name==='colspan'||name==='rowspan')return '<td '+name+'="2">Dato</td>';
-  if(['disabled','hidden','readonly','required'].includes(name))return '<input '+name+'>';
+  if(['disabled','hidden','readonly','required','inert'].includes(name))return '<input '+name+'>';
   return '<input '+name+'="ejemplo">';
  }
- if(language==='css'&&item.kind==='css-property')return '.tarjeta {\n  '+name+': initial;\n}';
+ if(language==='css'&&item.kind==='css-property'){
+  const declarations={
+   'aspect-ratio':'aspect-ratio: 16 / 9;',
+   'backdrop-filter':'backdrop-filter: blur(8px);',
+   'clip-path':'clip-path: circle(45%);',
+   'color':'color: #2457a7;',
+   display:'display: grid;',
+   'place-content':'place-content: center;',
+   'place-items':'place-items: center;',
+   rotate:'rotate: 3deg;',
+   scale:'scale: 1.05;',
+   'scroll-snap-type':'scroll-snap-type: x mandatory;',
+   'overscroll-behavior':'overscroll-behavior: contain;',
+   'transform':'transform: translateY(-2px);',
+   'transform-origin':'transform-origin: center;',
+   'transform-style':'transform-style: preserve-3d;',
+   translate:'translate: 0 -2px;',
+   '--nombre':'--nombre: #2457a7;'
+  };
+  return '.tarjeta {\n  '+(Object.prototype.hasOwnProperty.call(declarations,name)?declarations[name]:name+': inherit;')+'\n}';
+ }
+ if(language==='css'&&item.kind==='css-reference'){
+  if(['from','to','0%','100%'].includes(item.label))return `@keyframes aparecer {\n  ${item.label} { opacity: ${item.label==='from'||item.label==='0%'?'0':'1'}; }\n}`;
+  const atRuleExamples={
+   '@media':'@media (max-width: 40rem) {\n  .tarjeta { padding: 1rem; }\n}',
+   '@supports':'@supports (display: grid) {\n  .galeria { display: grid; }\n}',
+   '@container':'@container (min-width: 30rem) {\n  .tarjeta { display: grid; }\n}',
+   '@font-face':'@font-face {\n  font-family: "Sitio";\n  src: url("fuente.woff2") format("woff2");\n}',
+   '@property':'@property --progreso {\n  syntax: "<number>";\n  inherits: false;\n  initial-value: 0;\n}',
+   '@scope':'@scope (.tarjeta) {\n  img { border-radius: 0.5rem; }\n}',
+   '@starting-style':'.dialogo {\n  opacity: 1;\n  @starting-style { opacity: 0; }\n}',
+   '@keyframes':'@keyframes aparecer {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}',
+   '@import':'@import url("tema.css");',
+   '@layer':'@layer base {\n  body { margin: 0; }\n}',
+   '@page':'@page { margin: 1cm; }'
+  };
+  if(atRuleExamples[item.label])return atRuleExamples[item.label];
+  if(item.label.startsWith('::'))return `.tarjeta${item.label} { color: #2457a7; }`;
+  if(item.label.startsWith(':'))return `.boton${item.label} { color: #2457a7; }`;
+  if(item.label.startsWith('['))return `a${item.label} { color: #2457a7; }`;
+  if(item.label.startsWith('.'))return `${item.label} { color: #2457a7; }`;
+  if(item.label.startsWith('#'))return `${item.label} { color: #2457a7; }`;
+  if(htmlElementItems.some(element=>element.insert===item.label))return `${item.label} { color: #2457a7; }`;
+  return `article ${item.label} { color: #2457a7; }`;
+ }
  if(language==='css'&&item.kind==='css-value'){
-  const property=['#fff','rgb()','rgba()','hsl()','transparent','currentcolor'].includes(name)?'color':
+  if(name.startsWith('--'))return `.tarjeta {\n  color: var(${item.label}, #2457a7);\n}`;
+  const property=  ['#fff','rgb(36 87 167)','rgba(36 87 167 / 50%)','hsl(220 60% 45%)','transparent','currentcolor','color-mix(in srgb, red 40%, blue)','var(--nombre, #fff)'].includes(name)||/^(color-mix|rgb|rgba|hsl|hwb|lab|lch|oklab|oklch|var)\(/.test(name)?'color':
    ['flex','grid','block','inline-block','none'].includes(name)?'display':
    ['center','space-between'].includes(name)?'justify-content':
    name==='solid'?'border-style':
-   ['100%','1rem','0','auto'].includes(name)?'width':'color';
+   ['100%','1rem','0','auto'].includes(name)||/^(calc|clamp|min|max)\(/.test(name)?'width':
+   name.startsWith('linear-gradient(')?'background-image':'color';
   return '.tarjeta {\n  '+property+': '+item.label+';\n}';
  }
  if(language==='js'&&item.kind==='js-member'){
+  if(item.label==='map')return 'const duplicados = [1, 2, 2].map(valor => valor * 2);';
   const examples={
-   addEventListener:'document.addEventListener("click", () => console.log("Clic"));',
-   getElementById:'const boton = document.getElementById("guardar");',
-   log:'console.log("Hola");',
-   querySelector:'const boton = document.querySelector("#guardar");',
-   setItem:'localStorage.setItem("tema", "oscuro");'
+   'Array.from':'const etiquetas = Array.from(document.querySelectorAll("label"));',
+   'Array.isArray':'const esLista = Array.isArray(["a", "b"]);',
+   'Array.of':'const valores = Array.of(1, 2, 3);',
+   'console.group':'console.group("Proceso");\nconsole.log("Listo");\nconsole.groupEnd();',
+   'console.groupEnd':'console.group("Proceso");\nconsole.log("Listo");\nconsole.groupEnd();',
+   'console.info':'console.info("Proceso iniciado");',
+   'console.log':'console.log("Hola");',
+   'console.table':'console.table([{ nombre: "Ana" }]);',
+   'console.warn':'console.warn("Revisa este valor");',
+   'console.error':'console.error("No se pudo guardar");',
+   'document.addEventListener':'document.addEventListener("click", () => console.log("Clic"));',
+   'document.createElement':'const aviso = document.createElement("p");\naviso.textContent = "Listo";',
+   'document.createTextNode':'const texto = document.createTextNode("Hola");',
+   'document.getElementById':'const boton = document.getElementById("guardar");',
+   'document.querySelector':'const boton = document.querySelector("#guardar");',
+   'document.querySelectorAll':'const botones = document.querySelectorAll("button");',
+   'document.removeEventListener':'const manejarClic = () => console.log("Clic");\ndocument.addEventListener("click", manejarClic);\ndocument.removeEventListener("click", manejarClic);',
+   'document.body':'document.body.classList.add("listo");',
+   'document.head':'console.log(document.head.querySelector("title")?.textContent);',
+   'document.body.classList':'document.body.classList.add("activo");',
+   'document.body.closest':'const seccion = document.body.closest("main");',
+   'document.body.remove':'document.body.remove();',
+   'event.preventDefault':'document.querySelector("form")?.addEventListener("submit", event => event.preventDefault());',
+   'event.stopPropagation':'document.querySelector("button")?.addEventListener("click", event => event.stopPropagation());',
+   'event.currentTarget':'document.addEventListener("click", event => console.log(event.currentTarget));',
+   'event.key':'document.addEventListener("keydown", event => console.log(event.key));',
+   'event.target':'document.addEventListener("click", event => console.log(event.target));',
+   'event.type':'document.addEventListener("click", event => console.log(event.type));',
+   'event.defaultPrevented':'document.addEventListener("submit", event => console.log(event.defaultPrevented));',
+   'JSON.parse':'const datos = JSON.parse(\'{"activo":true}\');',
+   'JSON.stringify':'const texto = JSON.stringify({ activo: true });',
+   'localStorage.getItem':'const tema = localStorage.getItem("tema");',
+   'localStorage.setItem':'localStorage.setItem("tema", "oscuro");',
+   'localStorage.removeItem':'localStorage.removeItem("tema");',
+   'localStorage.clear':'localStorage.clear();',
+   'console.clear':'console.clear();',
+   'console.time':'console.time("carga");\nconsole.timeEnd("carga");',
+   'console.timeEnd':'console.time("carga");\nconsole.timeEnd("carga");',
+   'Math.max':'const mayor = Math.max(4, 9);',
+   'Math.min':'const menor = Math.min(4, 9);',
+   'Math.random':'const dado = Math.floor(Math.random() * 6) + 1;',
+   'localStorage.key':'const primeraClave = localStorage.key(0);',
+   'navigator.clipboard':'navigator.clipboard.writeText("Copiado").then(() => console.log("Copiado"));',
+   'navigator.language':'console.log(navigator.language);',
+   'sessionStorage.getItem':'const borrador = sessionStorage.getItem("borrador");',
+   'sessionStorage.setItem':'sessionStorage.setItem("borrador", "Texto");',
+   'sessionStorage.removeItem':'sessionStorage.removeItem("borrador");',
+   'sessionStorage.clear':'sessionStorage.clear();',
+   'sessionStorage.key':'const primeraClave = sessionStorage.key(0);',
+   'clipboard.readText':'navigator.clipboard.readText().then(texto => console.log(texto));',
+   'clipboard.writeText':'navigator.clipboard.writeText("Copiado").then(() => console.log("Copiado"));',
+   'clipboard.read':'navigator.clipboard.read().then(elementos => console.log(elementos));',
+   'clipboard.write':'navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob(["Hola"], { type: "text/plain" }) })]);'
   };
-  const properties={document:['activeElement','body','documentElement','head','title'],event:['currentTarget','key','target'],localStorage:['length'],Math:['PI'],sessionStorage:['length']};
-  if(examples[item.label])return examples[item.label];
-  if(properties[item.detail.slice(0,-1)]?.includes(item.label))return 'const valor = '+item.detail+item.label+';';
-  return item.detail+item.label+'()';
+  const member=item.detail+item.label;
+  if(Object.prototype.hasOwnProperty.call(examples,member))return examples[member];
+  if(member.startsWith('Math.')&&!['Math.PI','Math.E'].includes(member))return 'const resultado = '+member+'(4.6);';
+  if(member.startsWith('array.')){
+   const calls={
+    'array.map':'[1, 2, 3].map(valor => valor * 2)',
+    'array.filter':'[1, 2, 3].filter(valor => valor > 1)',
+    'array.find':'[1, 2, 3].find(valor => valor > 1)',
+    'array.findIndex':'[1, 2, 3].findIndex(valor => valor > 1)',
+    'array.includes':'["html", "css"].includes("css")',
+    'array.forEach':'["html", "css"].forEach(valor => console.log(valor))',
+    'array.reduce':'[1, 2, 3].reduce((total, valor) => total + valor, 0)',
+    'array.slice':'["a", "b", "c"].slice(0, 2)',
+    'array.push':'const valores = [1]; valores.push(2);',
+    'array.pop':'const valores = [1, 2]; valores.pop();'
+   };
+   if(calls[member])return 'const resultado = '+calls[member]+';';
+  }
+  if(['document.activeElement','document.documentElement','document.title','document.body','document.head','event.currentTarget','event.key','event.target','event.type','localStorage.length','sessionStorage.length','Math.PI','Math.E','navigator.onLine','navigator.userAgent'].includes(member))return 'const valor = '+member+';';
+  if(member==='document.body.classList')return 'document.body.classList.add("activo");';
+  return 'const resultado = '+member+';';
  }
  if(language==='js'){
+  if(item.label==='with()')return 'const elementos = ["HTML", "CSS"];\nconst copia = elementos.with(1, "JS");';
+  if(item.label==='set')return 'const usuario = { set nombre(valor) { this._nombre = valor; } };';
+  if(item.label==='Set')return 'const etiquetas = new Set(["html", "css"]);\netiquetas.add("js");';
+  if(item.label==='Map')return 'const precios = new Map([["pan", 2]]);\nconsole.log(precios.get("pan"));';
   const examples={
    async:'async function cargar() {\n  const respuesta = await fetch("/api/datos");\n  return respuesta.json();\n}',
    await:'async function cargar() {\n  const respuesta = await fetch("/api/datos");\n  return respuesta;\n}',
-   break:'for (const elemento of elementos) {\n  if (elemento === objetivo) break;\n}',
-   case:'switch (estado) {\n  case "listo":\n    console.log("Listo");\n    break;\n  default:\n    console.log("Pendiente");\n}',
+   '=>':'const duplicar = valor => valor * 2;\nconsole.log(duplicar(3));',
+   break:'const elementos = [1, 2];\nconst objetivo = 1;\nfor (const elemento of elementos) {\n  if (elemento === objetivo) break;\n}',
+   case:'const estado = "listo";\nswitch (estado) {\n  case "listo":\n    console.log("Listo");\n    break;\n  default:\n    console.log("Pendiente");\n}',
    catch:'try {\n  guardarDatos();\n} catch (error) {\n  console.error(error);\n}',
    class:'class Persona {\n  constructor(nombre) {\n    this.nombre = nombre;\n  }\n}',
-   continue:'for (const elemento of elementos) {\n  if (!elemento.activo) continue;\n  procesar(elemento);\n}',
+   constructor:'class Persona {\n  constructor(nombre) { this.nombre = nombre; }\n}',
+   continue:'const elementos = [{ activo: true }, { activo: false }];\nfor (const elemento of elementos) {\n  if (!elemento.activo) continue;\n  console.log(elemento);\n}',
    const:'const mensaje = "Hola";',
-   delete:'delete usuario.temporal;',
-   do:'do {\n  contador++;\n} while (contador < 3);',
+   delete:'const usuario = { temporal: true };\ndelete usuario.temporal;',
+   do:'let contador = 0;\ndo {\n  contador++;\n} while (contador < 3);',
+   debugger:'debugger;',
+   default:'switch ("otro") {\n  default:\n    console.log("Estado predeterminado");\n}',
    document:'const titulo = document.querySelector("h1");',
-   else:'if (activo) {\n  iniciar();\n} else {\n  detener();\n}',
+   else:'const activo = false;\nif (activo) console.log("Activo");\nelse console.log("Inactivo");',
    export:'export const mensaje = "Hola";',
-   extends:'class Admin extends Usuario {\n  guardar() {\n    return super.guardar();\n  }\n}',
+   as:'import { iniciar as iniciarApp } from "./app.js";',
+   extends:'class Usuario { guardar() { return true; } }\nclass Admin extends Usuario {\n  guardar() { return super.guardar(); }\n}',
    fetch:'fetch("/api/datos").then(respuesta => respuesta.json()).then(datos => console.log(datos));',
-   finally:'try {\n  guardarDatos();\n} catch (error) {\n  console.error(error);\n} finally {\n  cerrarConexion();\n}',
-   for:'for (const elemento of elementos) {\n  console.log(elemento);\n}',
+   finally:'try {\n  JSON.parse("{");\n} catch (error) {\n  console.error("JSON no válido");\n} finally {\n  console.log("Proceso terminado");\n}',
+   for:'const elementos = ["HTML", "CSS"];\nfor (const elemento of elementos) console.log(elemento);',
    function:'function saludar(nombre) {\n  return "Hola, " + nombre;\n}',
-   if:'if (activo) {\n  console.log("Listo");\n}',
+   if:'const activo = true;\nif (activo) console.log("Listo");',
    import:'import { iniciar } from "./app.js";',
-   in:'if ("nombre" in usuario) {\n  console.log(usuario.nombre);\n}',
-   instanceof:'if (valor instanceof Date) {\n  console.log(valor.toISOString());\n}',
+   in:'const usuario = { nombre: "Ana" };\nif ("nombre" in usuario) console.log(usuario.nombre);',
+   instanceof:'const valor = new Date();\nif (valor instanceof Date) console.log(valor.toISOString());',
+   get:'const usuario = { get nombre() { return "Ana"; } };',
+   weakmap:'const datos = new WeakMap();\nconst clave = {};\ndatos.set(clave, "privado");',
+   weakset:'const vistos = new WeakSet();\nconst nodo = {};\nvistos.add(nodo);',
+   promise:'Promise.resolve("Listo").then(valor => console.log(valor));',
+   abortcontroller:'const controller = new AbortController();\nfetch("/api/datos", { signal: controller.signal });\ncontroller.abort();',
+   url:'const pagina = new URL("/buscar?q=html", location.origin);',
+   urlsearchparams:'const parametros = new URLSearchParams("?q=html");\nconsole.log(parametros.get("q"));',
+   intl:'const numero = new Intl.NumberFormat("es-ES").format(1234.5);',
+   structuredclone:'const copia = structuredClone({ activo: true });',
+   requestanimationframe:'requestAnimationFrame(() => console.log("Repintado"));',
+   mutationobserver:'const observer = new MutationObserver(() => console.log("DOM actualizado"));\nobserver.observe(document.body, { childList: true });',
+   intersectionobserver:'const observer = new IntersectionObserver(([entry]) => console.log(entry.isIntersecting));\nobserver.observe(document.querySelector("section"));',
+   resizeobserver:'const observer = new ResizeObserver(([entry]) => console.log(entry.contentRect.width));\nobserver.observe(document.querySelector("main"));',
+   '?.':'const usuario = { perfil: { nombre: "Ana" } };\nconst nombre = usuario?.perfil?.nombre;',
+   '??':'const entrada = null;\nconst etiqueta = entrada ?? "Sin título";',
+   '??=':'const configuracion = {};\nconfiguracion.tema ??= "claro";',
+   '||':'const entrada = "";\nconst nombre = entrada || "Sin título";',
+   '&&':'const activo = true;\nconst iniciar = () => console.log("Iniciado");\nactivo && iniciar();',
+   '&&=':'const opciones = { visible: true };\nconst usuarioPuedeVer = false;\nopciones.visible &&= usuarioPuedeVer;',
+   '||=':'const opciones = {};\nopciones.tema ||= "claro";',
+   '**=':'let potencia = 2;\npotencia **= 3;',
+   '=':'let total = 2;\ntotal = 3;',
+   '?.()':'const manejador = () => "Listo";\nconst resultado = manejador?.();',
+   '?.[]':'const lista = ["a"];\nconst primerValor = lista?.[0];',
+   '...':'const usuario = { nombre: "Ana" };\nconst copia = { ...usuario, activo: true };',
    let:'let contador = 0;',
    new:'const fecha = new Date();',
-   of:'for (const elemento of elementos) {\n  console.log(elemento);\n}',
-   return:'function calcular() {\n  return resultado;\n}',
-   static:'class Contador {\n  static iniciar() {\n    return new Contador();\n  }\n}',
+   of:'const elementos = ["HTML", "CSS"];\nfor (const elemento of elementos) console.log(elemento);',
+   return:'function calcular() {\n  return 2 + 2;\n}',
+   static:'class Contador {\n  static iniciar() { return new Contador(); }\n}\nContador.iniciar();',
    switch:'switch (estado) {\n  case "listo":\n    iniciar();\n    break;\n  default:\n    detener();\n}',
-   super:'class Admin extends Usuario {\n  constructor(nombre) {\n    super(nombre);\n  }\n}',
+   super:'class Usuario { constructor(nombre) { this.nombre = nombre; } }\nclass Admin extends Usuario {\n  constructor(nombre) { super(nombre); }\n}',
    this:'const usuario = { nombre: "Ana", saludar() { return this.nombre; } };',
    throw:'throw new Error("No se pudo completar");',
    try:'try {\n  guardarDatos();\n} catch (error) {\n  console.error(error);\n}',
-   typeof:'const tipo = typeof valor;',
+   typeof:'const valor = 42;\nconst tipo = typeof valor;',
    var:'var mensaje = "Hola";',
-   void:'void guardarDatos();',
-   while:'while (contador < 3) {\n  contador++;\n}',
+   void:'function guardarDatos() { console.log("Guardado"); }\nvoid guardarDatos();',
+   with:'with (Math) { console.log(PI); }',
+   while:'let contador = 0;\nwhile (contador < 3) contador++;',
    yield:'function* generarIds() {\n  yield 1;\n  yield 2;\n}'
   };
-  if(examples[name])return examples[name];
+  if(Object.prototype.hasOwnProperty.call(examples,name))return examples[name];
+  if(item.label==='URLSearchParams')return 'const parametros = new URLSearchParams("?q=html");\nconsole.log(parametros.get("q"));';
+  if(item.label.endsWith('()'))return 'const resultado = '+item.label.slice(0,-2)+'(valor);';
+  if(/^[+*/%<>=!-]+$/.test(item.label))return 'const resultado = 2 '+item.label+' 3;';
   return 'const resultado = '+item.label+';';
  }
  return item.insert;
@@ -1222,20 +1605,106 @@ autocompleteExample.addEventListener('pointerenter',()=>clearTimeout(exampleHide
 autocompleteExample.addEventListener('pointerleave',scheduleHideSuggestionExample);
 $('#insertAutocompleteExample').addEventListener('pointerdown',event=>event.preventDefault());
 $('#insertAutocompleteExample').addEventListener('click',insertSuggestionExample);
-const elementNames=reference.html['Elementos'].map(([name])=>name.split(' ')[0]).filter(name=>!name.includes('('));
-const attributeNames=reference.html['Atributos comunes'].concat(reference.html['Atributos de elementos']).map(([name])=>name.split(' ')[0]);
-const cssNames=reference.css['Propiedades'].map(([name])=>name);
-const jsNames=reference.js['Sintaxis y palabras clave'].concat(reference.js['Objetos y API estándar']).map(([name])=>name.split(' ')[0]);
+const dictionarySuggestions=(entries,kind,normalizeName=name=>name)=>entries.map(([name,detail])=>{
+ const normalized=normalizeName(name);
+ return{label:normalized.label||normalized,insert:normalized.insert||normalized,detail,kind:normalized.kind||kind};
+});
+const uniqueSuggestions=(items,caseSensitive=false)=>{
+ const seen=new Set();
+ return items.filter(item=>{const key=caseSensitive?item.label:item.label.toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});
+};
+const htmlElementItems=dictionarySuggestions(
+ reference.html['Elementos'].concat(reference.html['Notas de compatibilidad']),
+ 'html-element',
+ name=>name.replace(/\s+\([^)]*\)$/,'')
+);
+const htmlAttributeItems=uniqueSuggestions(dictionarySuggestions(
+ reference.html['Atributos comunes'].concat(reference.html['Atributos de elementos']),
+ 'html-attribute',
+ name=>name.split(' ')[0]
+));
+const cssPropertyItems=dictionarySuggestions(reference.css['Propiedades'],'css-property');
+const cssReferenceItems=dictionarySuggestions(reference.css['Selectores y valores'],'css-reference');
+const cssSelectorItems=cssReferenceItems.filter(item=>/^(?::|@|\.|#|\[|[>+~*]$|^elemento$)/.test(item.label));
+const cssSelectorSuggestions=uniqueSuggestions(cssSelectorItems.concat(
+ htmlElementItems.map(item=>({...item,kind:'css-reference'})),
+ htmlAttributeItems.filter(item=>!item.label.includes('*')).map(item=>({label:'['+item.label+']',insert:'['+item.label+']',detail:'Selector de atributo. '+item.detail,kind:'css-reference'})),
+ ['from','to','0%','100%'].map(name=>({label:name,insert:name,detail:'Selector de fotograma de animación',kind:'css-reference'}))
+));
+const cssValueItems=cssReferenceItems.filter(item=>!cssSelectorItems.includes(item));
+const cssCommonValues=['#fff','rgb(36 87 167)','rgba(36 87 167 / 50%)','hsl(220 60% 45%)','color-mix(in srgb, red 40%, blue)','linear-gradient(90deg, #fff, #ddd)','var(--nombre, #fff)','calc(100% - 2rem)','clamp(1rem, 3vw, 2rem)','min(100%, 40rem)','max(1rem, 2vw)','transparent','currentColor','inherit','auto','none','solid','flex','grid','block','inline-block','center','space-between','100%','1rem','0'].map(name=>({label:name,insert:name,detail:'Valor CSS',kind:'css-value'}));
+const cssValueSuggestions=uniqueSuggestions(cssValueItems.concat(cssCommonValues,cssPropertyItems.filter(item=>item.label.startsWith('--')).map(item=>({...item,kind:'css-value'}))));
+const jsDictionaryItems=uniqueSuggestions(dictionarySuggestions(
+ Object.values(reference.js).flat(),
+ 'js-token',
+ name=>{
+  if(name==='... (spread)')return{label:'...',insert:'...'};
+  if(name==='|| (OR lógico)')return{label:'||',insert:'||'};
+  if(name==='in (for...in)')return{label:'for...in',insert:'for (const clave in objeto) {\n  console.log(clave);\n}',kind:'js-snippet'};
+  if(name==='for await...of')return{label:name,insert:'for await (const valor of valores) {\n  console.log(valor);\n}',kind:'js-snippet'};
+  if(name==='?.= (no es un operador)')return{label:name,insert:'?.',kind:'js-note'};
+  if(name==='enum (reservada)')return{label:name,insert:'// enum no es una palabra reservada de JavaScript.',kind:'js-note'};
+  return name;
+ }
+),true);
 const memberSuggestions={
- console:['log','info','warn','error','table','time','timeEnd','clear'],
- document:['querySelector','querySelectorAll','getElementById','createElement','createTextNode','addEventListener','body','head','documentElement','title','activeElement'],
- Math:['random','round','floor','ceil','max','min','abs','pow','sqrt','PI'],
- JSON:['parse','stringify'],Array:['isArray','from','of'],
+ console:['log','info','warn','error','table','group','groupEnd','time','timeEnd','clear'],
+ document:['querySelector','querySelectorAll','getElementById','createElement','createTextNode','addEventListener','removeEventListener','body','head','documentElement','title','activeElement','classList','closest','remove'],
+ 'document.body':['append','appendChild','classList','closest','getAttribute','hasAttribute','querySelector','querySelectorAll','remove','setAttribute','textContent'],
+ 'document.head':['append','appendChild','querySelector','querySelectorAll','remove'],
+ 'document.body.classList':['add','contains','remove','replace','toggle','value'],
+ Math:['random','round','floor','ceil','trunc','max','min','abs','sign','pow','sqrt','cbrt','hypot','sin','cos','tan','log','exp','PI','E'],
+ JSON:['parse','stringify'], Array:['isArray','from','of','at','concat','every','filter','find','findIndex','flat','flatMap','forEach','includes','indexOf','join','map','pop','push','reduce','reverse','slice','some','sort','splice','unshift'],
+ array:['map','filter','find','findIndex','includes','forEach','reduce','slice','push','pop'],
+ Map:['clear','delete','entries','forEach','get','has','keys','set','size','values'],
+ Set:['add','clear','delete','entries','forEach','has','size','values'],
+ WeakMap:['delete','get','has','set'],
+ WeakSet:['add','delete','has'],
+ Promise:['all','allSettled','any','race','reject','resolve'],
+ URL:['canParse','createObjectURL','parse','revokeObjectURL'],
+ URLSearchParams:['append','delete','get','getAll','has','set','sort','toString'],
+ AbortController:['abort','signal'],
+ AbortSignal:['any','abort','timeout'],
+ Intl:['Collator','DateTimeFormat','DisplayNames','ListFormat','Locale','NumberFormat','PluralRules','RelativeTimeFormat','Segmenter'],
  localStorage:['getItem','setItem','removeItem','clear','key','length'],
  sessionStorage:['getItem','setItem','removeItem','clear','key','length'],
- event:['preventDefault','stopPropagation','target','currentTarget','key']
+ navigator:['clipboard','language','onLine','userAgent'],
+ 'navigator.clipboard':['readText','writeText','read','write'],
+ clipboard:['readText','writeText','read','write'],
+ event:['preventDefault','stopPropagation','target','currentTarget','key','type','code','defaultPrevented'],
+ 'event.target':['addEventListener','closest','getAttribute','matches','querySelector','querySelectorAll']
 };
-const htmlSnippets={div:'div>|</div>',p:'p>|</p>',a:'a href="">|</a>',img:'img src="" alt="">|',button:'button type="button">|</button>',ul:'ul>\n  <li>|</li>\n</ul>',form:'form action="" method="get">\n  |\n</form>',section:'section>\n  |\n</section>',script:'script>\n  |\n</scr'+'ipt>',style:'style>\n  |\n</sty'+'le>'};
+jsDictionaryItems.forEach(item=>{
+ const member=item.label.match(/^([\w$]+(?:\.[\w$]+)*)\.([\w$]+)(?:\(\))?$/);
+ if(!member)return;
+ const members=memberSuggestions[member[1]]||[];
+ memberSuggestions[member[1]]=[...new Set(members.concat(member[2].replace(/\(\)$/,'')))];
+});
+const htmlSnippets={
+ div:'div>|</div>',
+ p:'p>|</p>',
+ a:'a href="">|</a>',
+ img:'img src="" alt="">|',
+ button:'button type="button">|</button>',
+ header:'header>\n  |\n</header>',
+ main:'main>\n  |\n</main>',
+ footer:'footer>\n  |\n</footer>',
+ nav:'nav aria-label="Navegación principal">\n  <a href="/">Inicio</a>\n  |\n</nav>',
+ label:'label for="">|</label>',
+ input:'input type="text" id="" name="">|',
+ textarea:'textarea id="" name="" rows="4">|</textarea>',
+ select:'select id="" name="">\n  <option value="">|</option>\n</select>',
+ table:'table>\n  <thead>\n    <tr><th scope="col">|</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Dato</td></tr>\n  </tbody>\n</table>',
+ ul:'ul>\n  <li>|</li>\n</ul>',
+ ol:'ol>\n  <li>|</li>\n</ol>',
+ form:'form action="" method="get">\n  |\n</form>',
+ section:'section>\n  |\n</section>',
+ article:'article>\n  <h2>|</h2>\n  <p></p>\n</article>',
+ aside:'aside>\n  |\n</aside>',
+ figure:'figure>\n  <img src="" alt="">\n  <figcaption>|</figcaption>\n</figure>',
+ script:'script>\n  |\n</scr'+'ipt>',
+ style:'style>\n  |\n</sty'+'le>'
+};
 function detectLanguage(before){
  const tags=/<\s*(\/?)\s*(script|style)\b[^>]*>/gi;let mode='html',match;
  while((match=tags.exec(before))){
@@ -1252,6 +1721,7 @@ function buildSuggestions(force=false){
  if(language==='html'){
   const tag=before.match(/<([a-zA-Z][\w-]*)?$/),attribute=before.match(/<[a-zA-Z][\w-]*\s+([\w-]*)$/);
   const closing=before.match(/<\/([a-zA-Z][\w-]*)?$/);
+  const attributeValue=/<[a-zA-Z][\w-]*\s+[^>]*=\s*(?:"[^"]*|'[^']*)?$/.test(before);
   if(closing){
    prefix=closing[1]||'';
    const voidElements=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
@@ -1261,41 +1731,71 @@ function buildSuggestions(force=false){
     if(match[0].startsWith('</')){const index=openTags.lastIndexOf(name);if(index>=0)openTags.splice(index,1);}
     else if(!voidElements.has(name)&&!match[0].endsWith('/>'))openTags.push(name);
    }
-   items=[...new Set(openTags.reverse())].map(name=>({label:name,insert:name+'>',detail:findDescription('html',{label:name})||'Cerrar elemento HTML',kind:'html-element'}));
+   items=[...new Set(openTags.reverse())].map(name=>({label:name,insert:name+'>',detail:htmlElementItems.find(item=>item.insert.toLowerCase()===name)?.detail||'Cerrar elemento HTML',kind:'html-element'}));
   }
-  else if(tag){prefix=tag[1]||'';items=elementNames.map(name=>({label:name,insert:name,detail:'Elemento HTML',kind:'html-element'}));}
-  else if(attribute){prefix=attribute[1];items=attributeNames.map(name=>({label:name,insert:name+'=""',detail:'Atributo HTML',kind:'html-attribute'}));}
+  else if(attributeValue){if(!force)return hideSuggestions();}
+  else if(tag){prefix=tag[1]||'';items=htmlElementItems;}
+  else if(attribute){prefix=attribute[1];items=htmlAttributeItems.map(item=>({...item,insert:item.insert+'=""'}));}
   else if((currentLineBefore.match(/(?:^|\s)([a-zA-Z][\w-]*)$/))){
    prefix=currentLineBefore.match(/(?:^|\s)([a-zA-Z][\w-]*)$/)[1];bareTagCompletion=true;
-   items=elementNames.map(name=>({label:name,insert:'<'+name+'>',detail:'Elemento HTML',kind:'html-element'}));
+   items=htmlElementItems.map(item=>({...item,insert:'<'+item.insert+'>'}));
   }
-  else if(force)items=elementNames.map(name=>({label:name,insert:name,detail:'Elemento HTML',kind:'html-element'}));
+  else if(force)items=htmlElementItems;
  }else if(language==='css'){
   const styleTag=before.lastIndexOf('<style'),inlineStyle=Math.max(before.lastIndexOf('style="'),before.lastIndexOf("style='"));
+   const inlineStyleActive=inlineStyle>styleTag;
   let cssBefore=before;
-  if(inlineStyle>styleTag)cssBefore=before.slice(inlineStyle+7);
+   if(inlineStyleActive)cssBefore=before.slice(inlineStyle+7);
   else if(styleTag>=0)cssBefore=before.slice(before.indexOf('>',styleTag)+1);
-  const property=cssBefore.match(/(?:^|[;{])\s*([\w-]*)$/);
-  if(property){prefix=property[1];items=cssNames.map(name=>({label:name,insert:name+': ',detail:'Propiedad CSS',kind:'css-property'}));}
-  else if(/:\s*[^;{}]*$/.test(cssBefore)){prefix=cssBefore.match(/([\w-]*)$/)?.[1]||'';items=['#fff','rgb()','rgba()','hsl()','transparent','currentColor','inherit','auto','none','solid','flex','grid','block','inline-block','center','space-between','100%','1rem','0'].map(name=>({label:name,insert:name,detail:'Valor CSS',kind:'css-value'}));}
+  const declarationStart=Math.max(cssBefore.lastIndexOf('{'),cssBefore.lastIndexOf(';'));
+  const declarationTail=cssBefore.slice(declarationStart+1);
+   const openBrace=cssBefore.lastIndexOf('{'),closeBrace=cssBefore.lastIndexOf('}');
+   const beforeCurrentBlock=cssBefore.slice(0,openBrace);
+   const currentBlockStart=Math.max(beforeCurrentBlock.lastIndexOf('{'),beforeCurrentBlock.lastIndexOf('}'),beforeCurrentBlock.lastIndexOf(';'));
+   const currentBlockHeader=openBrace>=0?cssBefore.slice(currentBlockStart+1,openBrace).trim():'';
+   const groupingRule=/^@(media|supports|container|layer|scope|keyframes)\b/.test(currentBlockHeader);
+   const declarationBlock=inlineStyleActive||(openBrace>closeBrace&&!groupingRule);
+   const colon=declarationTail.lastIndexOf(':');
+   if(declarationBlock&&colon>=0){
+    prefix=declarationTail.slice(colon+1).match(/[\w$-]*$/)?.[0]||'';
+    items=cssValueSuggestions;
+   }else if(declarationBlock){
+    prefix=declarationTail.match(/[\w$-]*$/)?.[0]||'';
+    items=cssPropertyItems;
+  }else{
+   const selectorToken=cssBefore.match(/[^\s{};,]+$/)?.[0]||'';
+   const selectorBoundary=Math.max(selectorToken.lastIndexOf(':'),selectorToken.lastIndexOf('@'),selectorToken.lastIndexOf('['));
+   prefix=selectorBoundary>=0?selectorToken.slice(selectorBoundary):selectorToken;
+    items=cssSelectorSuggestions;
+  }
  }else{
-  const member=before.match(/([\w$]+)\.([\w$]*)$/);
-  if(member){prefix=member[2];items=(memberSuggestions[member[1]]||[]).map(name=>({label:name,insert:name,detail:member[1]+'.',kind:'js-member'}));}
+  const member=before.match(/([\w$]+(?:\.[\w$]+)*)\.(\w*)$/)||before.match(/([\w$]+(?:\.[\w$]+)*)\?\.([\w$]*)$/);
+  if(member){prefix=member[2];items=(memberSuggestions[member[1]]||[]).map(name=>{const useBody=member[1]==='document'&&['classList','closest','remove'].includes(name);return{label:name,insert:useBody?'body.'+name:name,detail:useBody?'document.body.':member[1]+'.',kind:'js-member'};});}
   else{
-   prefix=before.match(/[\w$]*$/)?.[0]||'';
-   items=jsNames.map(name=>({label:name,insert:name,detail:'JavaScript',kind:'js-token'}));
+   prefix=before.match(/(?:\?\.\(\)|\?\.\[\]|\?\?=|&&=|\|\|=|\*\*=|\?\.|\?\?|\.{1,3}|===|!==|==|!=|=>|&&|\|\||\*\*|\+=|-=|\*=|\/=|%=|<=|>=|[+\-*/%<>=!&|?:])$/)?.[0]||before.match(/[\w$]*$/)?.[0]||'';
+   items=jsDictionaryItems;
    if(prefix===''&&!force)items=items.filter(item=>['const','let','function','if','for','document','console','fetch','Array','Object'].includes(item.label));
   }
  }
  if(!force&&!prefix)return hideSuggestions();
- suggestions=items.filter(item=>item.label.toLowerCase().startsWith(prefix.toLowerCase())).slice(0,30).map(item=>({...item,detail:findDescription(language,item)||item.detail,note:explainSuggestion(language,item)}));
+ const query=prefix.toLowerCase();
+ suggestionReplacementStart=code.selectionStart-prefix.length;
+ const matchRank=item=>{
+  const label=item.label.toLowerCase(),insert=item.insert.toLowerCase();
+  if(label===query||insert===query)return 0;
+  if(label.startsWith(query)||insert.startsWith(query))return 1;
+  if(label.includes(query)||insert.includes(query))return 2;
+  return 3;
+ };
+ suggestions=items.filter(item=>!query||matchRank(item)<3).sort((a,b)=>matchRank(a)-matchRank(b)).map(item=>({...item,detail:findDescription(language,item)||item.detail,note:explainSuggestion(language,item)}));
  if(language==='html'&&before.endsWith('<')&&suggestions.length){suggestions.unshift({label:'!DOCTYPE html',insert:'!DOCTYPE html>',detail:'Declara que el documento utiliza HTML5.',note:'Colócala al inicio del archivo para que el navegador use el modo estándar al interpretar el resto del HTML.'});}
  const templateNames=language==='html'&&prefix?suggestions.filter(item=>htmlSnippets[item.label]).map(item=>item.label):[];
  templateNames.reverse().forEach(templateName=>suggestions.unshift({
   label:templateName+' (plantilla)',
   insert:(bareTagCompletion?'<':'')+htmlSnippets[templateName],
-  detail:templateName==='style'?'Inserta un bloque CSS en el documento HTML.':'Inserta un bloque JavaScript en el documento HTML.',
-  note:templateName==='style'?'Agrupa reglas que dan presentación a elementos HTML; combina selectores con propiedades para definir su aspecto.':'Agrupa instrucciones que dan comportamiento a la página; combina eventos con elementos del DOM para responder a acciones.'
+  detail:templateName==='style'?'Inserta un bloque CSS en el documento HTML.':templateName==='script'?'Inserta un bloque JavaScript en el documento HTML.':'Inserta una estructura HTML para el elemento '+templateName+'.',
+  note:templateName==='style'?'Agrupa reglas que dan presentación a elementos HTML; combina selectores con propiedades para definir su aspecto.':templateName==='script'?'Agrupa instrucciones que dan comportamiento a la página; combina eventos con elementos del DOM para responder a acciones.':'Proporciona una estructura semántica lista para completar con el contenido de '+templateName+'.',
+  kind:'html-template'
  }));
  if(!suggestions.length)return hideSuggestions();
  suggestionIndex=0;renderSuggestions();positionSuggestions();
@@ -1433,7 +1933,7 @@ function positionSuggestions(){
  const markerRect=marker.getBoundingClientRect(),left=Math.max(8,Math.min(innerWidth-autocomplete.offsetWidth-8,markerRect.left-code.scrollLeft)),top=Math.max(8,Math.min(innerHeight-autocomplete.offsetHeight-8,markerRect.bottom-code.scrollTop));
  autocomplete.style.left=left+'px';autocomplete.style.top=top+'px';mirror.remove();
 }
-function hideSuggestions(){autocomplete.classList.remove('open');hideSuggestionExample();}
+function hideSuggestions(){suggestionReplacementStart=null;autocomplete.classList.remove('open');hideSuggestionExample();}
 const contextMenu=$('#appContextMenu'),emojiPicker=$('#contextEmojiPicker');
 let contextTarget=null,contextDocument=document,contextRange=null,contextInputSelection=null;
 function getEditableTarget(target){
@@ -1594,23 +2094,22 @@ function insertSuggestionExample(){
  if(!exampleSuggestion)return;
  const before=code.value.slice(0,code.selectionStart),language=detectLanguage(before);
  let replacementStart=null,insert=$('#autocompleteExampleCode').textContent;
- if(language==='html'&&['html-element','html-attribute'].includes(exampleSuggestion.kind)){
+ if(language==='html'&&['html-element','html-attribute','html-template'].includes(exampleSuggestion.kind)){
   const tagStart=before.lastIndexOf('<');
   if(tagStart>=0&&!before.slice(tagStart).includes('>'))replacementStart=tagStart;
   if(exampleSuggestion.kind==='html-element'&&before.slice(tagStart).startsWith('</'))insert='</'+exampleSuggestion.label+'>';
  }else if(language==='css'&&exampleSuggestion.kind==='css-property'){
-  insert=exampleSuggestion.label+': initial;';
+ insert=$('#autocompleteExampleCode').textContent.match(/\{\s*([\s\S]*?)\s*\}/)?.[1]||exampleSuggestion.label+': inherit;';
  }else if(language==='css'&&exampleSuggestion.kind==='css-value'){
   insert=exampleSuggestion.label;
- }else if(language==='js'&&exampleSuggestion.kind==='js-member'){
-  insert=exampleSuggestion.label;
  }
+ if(replacementStart===null)replacementStart=suggestionReplacementStart;
  insertCompletion(insert,-1,replacementStart);
 }
 function acceptSuggestion(){
  const item=suggestions[suggestionIndex];if(!item)return;
  const caretOffset=item.insert.indexOf('|');
- insertCompletion(item.insert.replace('|',''),caretOffset);
+ insertCompletion(item.insert.replace('|',''),caretOffset,suggestionReplacementStart);
 }
 code.addEventListener('input',()=>buildSuggestions());
 code.addEventListener('click',()=>buildSuggestions());
@@ -1635,7 +2134,7 @@ function setColor(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;const hsl=hexToHsl
 $('#hexValue').addEventListener('input',()=>setColor($('#hexValue').value));
 $('#colorLightness').addEventListener('input',()=>applyColor(currentColor.h,currentColor.s,Number($('#colorLightness').value)));
 $('#blackColor').onclick=()=>applyColor(0,0,0);
-$('#copyColor').onclick=async()=>{try{await navigator.clipboard.writeText($('#hexValue').value);showToast('Color copiado')}catch(e){$('#hexValue').select();document.execCommand('copy');showToast('Color copiado')}};
+$('#copyColor').onclick=async()=>{if(await copyContextText($('#hexValue').value))showToast('Color copiado')};
 function pickWheelColor(event){
  const rect=$('#colorWheel').getBoundingClientRect(),x=event.clientX-rect.left-rect.width/2,y=event.clientY-rect.top-rect.height/2;
  const hue=(Math.atan2(y,x)*180/Math.PI+360)%360,saturation=Math.min(1,Math.hypot(x,y)/(rect.width/2))*100;
